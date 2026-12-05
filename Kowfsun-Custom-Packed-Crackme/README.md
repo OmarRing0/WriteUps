@@ -25,9 +25,6 @@ Certified method: you will jump out of the window, or become a cool guy like me,
 Anyways, while teens are busy using Claude to reverse engineer a certain game I'm not gonna name, or they're gonna DMCA and take down my GitHub, which isn't my goal... yet.
 
 Anyways, today let's tackle this crackme.
-
-> \*\*Disclaimer:\*\* This is for learning. Don't use any of this on stuff that isn't yours.
-
 ---
 
 ## Recon
