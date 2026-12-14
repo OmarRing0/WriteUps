@@ -4,7 +4,7 @@ Collection of reverse engineering and security writeups.
 
 ## Writeups
 
-- [CrackMe #1](./crackme-1/) — Simple login/password binary (x86-64, Ghidra)
+- [Basic crackme](./crackme-1/) — Simple login/password binary (x86-64, Ghidra)
 - [DonCris's Existential Vending Machine](./Existential-Vending-Machine/) — Keygen/math-based CrackMe, static analysis (x86-64, Ghidra)
 - [j2cks1337 Nuclearhp](./nuclearhp-crack/) — Keygen CrackMe with static & dynamic patch bypass (x86-64, Ghidra, x64dbg)
 - [admin31's cantcrack](./cantcrack-admin31/) — Serial-format keygen with multi-key XOR string decryption (x86-64, Ghidra)
@@ -19,6 +19,7 @@ Collection of reverse engineering and security writeups.
 - [Your Guide Towards Anti-Debugging](./Your-Guide-Towards-Anti-Debugging/) — PEB BeingDebugged/ForceFlags/NtGlobalFlag checks, TLS callback anti-debug, GetTickCount timing traps, entropy and import recon (Ghidra, x64dbg, DIE, PE-bear)
 - [Kowfsun's Custom Packed Crackme](./Kowfsun-Custom-Packed-Crackme/) — anti-debugging, packer, string/data encryption, crypto (x64dbg, ScyllaHide, PE-bear, Ghidra)
 - [Find the Decryption Key - Custom Packer](./Find-the-Decryption-Key-Custom-Packer/) — packer + anti-debugging + runtime decrypt, solved by WriteFile breakpoint dump and brute force (x64dbg, Scylla, Python)
+- [SmokeLoader (UACModuleSmokeLoader) analysis](./SmokeLoader-UACModule-Analysis/) — Themida unpacking via PE-sieve, UAC bypass via COM Elevation Moniker, MBR/GPT wiper analysis (DIE, x64dbg, ScyllaHide, PE-sieve, Ghidra)
 ---
 
 *More writeups coming soon.*
