@@ -18,6 +18,7 @@ Collection of reverse engineering and security writeups.
 - [Mobile Game Teardown](./MobileGamer-Teardown/) — Android game security teardown: merging split APKs, unpacking with APKEditor, spotting Pairip anti-tamper, and finding an unencrypted Godot 4 PCK with the whole economy in plaintext JSON and readable GDScript bytecode, plus a client-side trust and mitigation breakdown (Android, Godot, Ghidra, APKEditor)
 - [Your Guide Towards Anti-Debugging](./Your-Guide-Towards-Anti-Debugging/) — PEB BeingDebugged/ForceFlags/NtGlobalFlag checks, TLS callback anti-debug, GetTickCount timing traps, entropy and import recon (Ghidra, x64dbg, DIE, PE-bear)
 - [Kowfsun's Custom Packed Crackme](./Kowfsun-Custom-Packed-Crackme/) — anti-debugging, packer, string/data encryption, crypto (x64dbg, ScyllaHide, PE-bear, Ghidra)
+- [Find the Decryption Key - Custom Packer](./Find-the-Decryption-Key-Custom-Packer/) — packer + anti-debugging + runtime decrypt, solved by WriteFile breakpoint dump and brute force (x64dbg, Scylla, Python)
 ---
 
 *More writeups coming soon.*
