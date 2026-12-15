@@ -35,7 +35,9 @@ First of all, I went downloading it. Windows Defender, for some reason, didn't r
 But before starting let me  hit you with an ad, like the proton vpn ad but this time it is for systorch my tool, the only difference is my tool actually works 
 Anyways here is systorch finds on this malware before unpacking it detected it is using themdia and suggested using it's own tool to decrypt it
 also it suggested starting dynamically which is a good advice here anyways lets get going
-![DIE entropy view showing the section as packed](images/cool.png)
+
+
+![SysTorch findings](images/Screenshot 2026-12-15 190551.png)
 
 
 ---
