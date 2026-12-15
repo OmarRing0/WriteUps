@@ -37,7 +37,7 @@ Anyways here is systorch finds on this malware before unpacking it detected it i
 also it suggested starting dynamically which is a good advice here anyways lets get going
 
 
-![SysTorch findings](images/Screenshot 2026-12-15 190551.png)
+![SysTorch findings](images/Screenshot2026-12-15190551.png)
 
 
 ---
