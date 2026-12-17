@@ -20,6 +20,7 @@ Collection of reverse engineering and security writeups.
 - [Kowfsun's Custom Packed Crackme](./Kowfsun-Custom-Packed-Crackme/) — anti-debugging, packer, string/data encryption, crypto (x64dbg, ScyllaHide, PE-bear, Ghidra)
 - [Find the Decryption Key - Custom Packer](./Find-the-Decryption-Key-Custom-Packer/) — packer + anti-debugging + runtime decrypt, solved by WriteFile breakpoint dump and brute force (x64dbg, Scylla, Python)
 - [SmokeLoader (UACModuleSmokeLoader) analysis](./SmokeLoader-UACModule-Analysis/) — Themida unpacking via PE-sieve, UAC bypass via COM Elevation Moniker, MBR/GPT wiper analysis (DIE, x64dbg, ScyllaHide, PE-sieve, Ghidra)
+- [Medusa Ransomware analysis](./Medusa-Ransomware-Analysis/) — ransomware: UAC bypass, service and process kill, backup deletion, file encryption (Ghidra)
 ---
 
 *More writeups coming soon.*
