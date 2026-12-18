@@ -156,7 +156,30 @@ In parallel with local drives, the malware sweeps the local subnet and enumerate
 ## YARA Rule
 
 ```yara
-// Paste your tested YARA rule here before publishing
+rule MedusaLocker_Ransomware_Static {
+    meta:
+        description = "Detects MedusaLocker ransomware based on extracted strings and IOCs"
+        author = "Omar"
+        date = "2026-12-17"
+    strings:
+        $mutex = "{8761ABBD-7F85-42EE-B272-A76179687C63}" wide ascii
+        $reg_key = "SOFTWARE\\MDSLK" wide ascii
+        $reg_val = "Self" wide ascii
+        $priv_admin = "[LOCKER] Priv: ADMIN" wide ascii
+        $priv_user = "[LOCKER] Priv: USER" wide ascii
+        $uac_bypass = "Elevation:Administrator!new:" wide ascii
+        $onion = "gvlay6u4g53rxdi5.onion" wide ascii
+        $email1 = "unlockmeplease@protonmail.com" wide ascii
+        $email2 = "unlockmeplease@airmail.cc" wide ascii
+        $note_id = "{{IDENTIFIER}}" ascii
+    condition:
+        uint16(0) == 0x5A4D and (
+            $reg_key or
+            ($priv_admin and $priv_user) or
+            $onion or
+            3 of ($mutex, $reg_val, $uac_bypass, $email1, $email2, $note_id)
+        )
+}
 ```
 
 ---
