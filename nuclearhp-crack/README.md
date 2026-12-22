@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-nuclearhp.svg" alt="j2cks1337's password.exe (Nuclearhp)" width="100%" />
+</p>
+
 # CrackMe Write-Up: password.exe by j2cks1337
 
 | Field | Value |

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-lsdtrip.svg" alt="Tut's LSDtrip" width="100%" />
+</p>
+
 # CrackMe Write-Up: Tut's LSDtrip
 
 | Field | Value |

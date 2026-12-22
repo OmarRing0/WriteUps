@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-vending.svg" alt="DonCris's Existential Vending Machine" width="100%" />
+</p>
+
 # CrackMe Write-Up: DonCris's Existential Vending Machine
 
 | Field | Value |

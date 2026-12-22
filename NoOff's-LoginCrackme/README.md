@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-nooff.svg" alt="NoOff's LoginCrackme" width="100%" />
+</p>
+
 # CrackMe Write-Up: NoOff's LoginCrackme
 
 | Field | Value |

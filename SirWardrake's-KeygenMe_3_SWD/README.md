@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-keygenme3.svg" alt="SirWardrake's KeygenMe_3_SWD" width="100%" />
+</p>
+
 # CrackMe Write-Up: SirWardrake's KeygenMe_3_SWD
 
 | Field | Value |

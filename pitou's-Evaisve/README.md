@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-evasive.svg" alt="Pitou's Evasive" width="100%" />
+</p>
+
 # CrackMe Write-Up: Pitou's Evasive
 
 | Field | Value |

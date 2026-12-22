@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-grannysquest.svg" alt="SirWardrake's GrannysQuest" width="100%" />
+</p>
+
 # CrackMe Write-Up: SirWardrake's GrannysQuest
 
 | Field | Value |

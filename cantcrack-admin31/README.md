@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-cantcrack.svg" alt="admin31's cantcrack" width="100%" />
+</p>
+
 # CrackMe Write-Up: admin31's cantcrack
 
 | Field | Value |

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-niko122.svg" alt="niko122's Impossible Console CrackMe" width="100%" />
+</p>
+
 # niko122's impossible console crack me
 
 | Field | Value |

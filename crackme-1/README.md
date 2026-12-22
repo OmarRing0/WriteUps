@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-whekkees.svg" alt="whekkees's Login CrackMe" width="100%" />
+</p>
+
 # CrackMe Write-Up: whekkees's Login CrackMe
 
 Reverse engineering analysis and solution for a simple login/password CrackMe.

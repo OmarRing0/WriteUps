@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-japaczech.svg" alt="JapaCZECH's Medium CrackMe" width="100%" />
+</p>
+
 # CrackMe Write-Up: JapaCZECH's Medium Crackme
 
 | Field | Value |
