@@ -1,14 +1,19 @@
+<p align="center">
+  <img src="images/header-grannysquest.svg" alt="SirWardrake's GrannysQuest" width="100%" />
+</p>
+
 # CrackMe Write-Up: SirWardrake's GrannysQuest
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | [SirWardrake](https://crackmes.one/user/SirWardrake) |
+| Field | Value |
+| :--- | :--- |
+| **Author** | [SirWardrake](https://crackmes.one/user/SirWardrake) |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86-64) |
-| **Difficulty** | 3.5 |
-| **Quality** | 4.2 |
+| **Difficulty** | `3.5` |
+| **Quality** | `4.2` |
 | **Upload Date** | 2026-02-19 |
 | **Labels** | KeyGen, Reversing, CPU Exploitation, Hash Mixing |
+| **Tools** | Ghidra, Python |
 
 ---
 
@@ -35,7 +40,7 @@ Seems like time for kindergarten math. Ok maybe not kindergarten now let's calcu
 
 `dat = 0x7A`
 
-```
+```text
 0x3A24 = (double)pow(dat,2);
 0x79 = (double)pow(0xb,2);
 ((0x3A24 + 0x79) * 2026.0 - 120739968.0) / 2.0 - (double)(dat + 0x49)
@@ -79,7 +84,7 @@ int FUN_140002360(basic_string<> *Input) {
 So we take user input. It must be 8 long. If it isn't a digit we return -1. Then we sum the values and do the math.
 
 The math:
-```
+```text
 iVar1 = 0xF320 = 62240
 zx * 5 = 62240
 zx = 12448 (0x30A0)
@@ -303,7 +308,7 @@ print(f"Key:  {keygen(name)}")
 ```
 
 Output:
-```
+```text
 Name: omar
 Key:  37714401597
 ```
@@ -386,13 +391,13 @@ double FUN_140002820(_String_val<> *Name,_String_val<> *LaunchCode,int param_3) 
 
 You see this heavy math? I fell into the trap once. We ain't using any of it lmao.
 
-```
+```c
 dVar6 = local_50 + (dVar8 - dVar8) + ((double)HashName - (double)HashName) + ...
 ```
 
 It is all 0 except `local_50`.
 
-```
+```c
 if (param_3 == 1) {
     local_50 = 40.8214;
 }
@@ -460,13 +465,13 @@ Since this value exceeds INT64_MAX (9.22 × 10^18), the x86 CVTTSD2SI instructio
 
 The validation check reduces directly to:
 
-```
+```text
 Expected PIN = 0x8000000000000000 ⊕ (len(Name) × 0x309)
 ```
 
 For Name = "omar" (length = 4):
 
-```
+```text
 Expected PIN = 0x8000000000000000 ⊕ (4 × 777)
 Expected PIN = 0x8000000000000000 ⊕ 3108 = 0x8000000000000C24
 ```

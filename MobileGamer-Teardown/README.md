@@ -1,6 +1,20 @@
+<p align="center">
+  <img src="images/header-mobile.svg" alt="Mobile Game Teardown" width="100%" />
+</p>
+
 # Mobile Game Teardown: Why Secure Programming Matters
 
 **Or: How I found a game's entire economy sitting in plain text—and how devs can prevent it.**
+
+| Field | Value |
+| :--- | :--- |
+| **Platform** | Android (`ARM64` · Split APK Bundle) |
+| **Engine** | Godot 4 (`assets.sparsepck` / GDSC bytecode) |
+| **Protections Observed** | Google Play Pairip anti-tamper (`LicenseClient.smali`) |
+| **Key Finding** | Unencrypted Sparse PCK with plaintext JSON economy &amp; readable GDScript bytecode |
+| **Tools** | APKEditor, Ghidra |
+
+---
 
 Uhm, I assume you probably forgot my name, but never my skills, you little decent reverse engineer.
 

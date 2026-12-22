@@ -1,23 +1,21 @@
+<p align="center">
+  <img src="images/header-deo-packer.svg" alt="Find the Decryption Key — Custom Packer CrackMe" width="100%" />
+</p>
+
 # Find the decryption key | Custom packer, no virtualization
 
-**Link:** [crackmes.one](https://crackmes.one/crackme/69fe6553d7ff92e1214c0061)
-
 | Field | Value |
-|---|---|
-| Author | [deo](https://crackmes.one/user/deo) |
-| Language | C/C++ |
-| Platform | Windows |
-| Arch | x86-64 |
-| Difficulty | 4.5 |
-| Quality | 6.0 |
-| Size | 2.83 MB |
-| Uploaded | 2026-05-08 22:36 |
-| Downloads | 749 |
-| Writeups | 1 |
-| Comments | 4 |
-| Tools | x64dbg, ScyllaHide, Scylla x64, PE-bear, Detect It Easy, Python |
-
-**Labels:** Anti-debugging, Anti-dump, Packer, Self-modifying / runtime decrypt, Anti-disassembly, Junk / garbage bytes
+| :--- | :--- |
+| **Author** | [deo](https://crackmes.one/user/deo) |
+| **Link** | [crackmes.one](https://crackmes.one/crackme/69fe6553d7ff92e1214c0061) |
+| **Language** | C/C++ |
+| **Platform** | Windows (x86-64) |
+| **Difficulty** | `4.5` |
+| **Quality** | `6.0` |
+| **Size** | 2.83 MB |
+| **Upload Date** | 2026-05-08 |
+| **Labels** | Anti-debugging, Anti-dump, Packer, Self-modifying / runtime decrypt, Anti-disassembly, Junk / garbage bytes |
+| **Tools** | x64dbg, ScyllaHide, Scylla x64, PE-bear, Detect It Easy, Python |
 
 > **Description:** To decrypt the flag, you need to find the key. If you find the key, enter it and print the flag; entering the wrong key will result in meaningless output. I would appreciate the key and a detailed description to improve the packer, thank you.
 
@@ -31,9 +29,17 @@ Today, we will learn a very valuable lesson about how sometimes we have to use b
 
 So today we dealt with a sort of personal crackme. I couldn't solve it a few months ago for some reason, probably a skill issue, but now I destroyed it as some sort of revenge.
 
+---
+
+## Unpacking via `WriteFile`
+
 First of all, we see in Detect It Easy it's very likely packed, and also in PE-bear we see it's not really having an import table, so we need to solve it dynamically. Right away we open it in a debugger. We got plenty of options to deal with it. First of all, we enabled ScyllaHide for the anti-debugging. Then to solve the packer, we had a lot of ways. One of them is just simply using the VirtualAlloc method or whatever, but there is always a shortcut I love to go with: whenever a program is printing or taking an input, just put a breakpoint on WriteFile and ReadFile. Almost 90% of the time you're gonna break the packer. Even if it's not there, it's okay, we always got other things to do. Today this method worked, so I'm not gonna leave it there. It worked, and let's go analyze it statically.
 
 ![x64dbg stopped on WriteFile](images/01-x64dbg-writefile-breakpoint.png)
+
+---
+
+## Dumping & Analyzing the Check
 
 After dumping it with Scylla and fixing the import table, we take a look at the code. The code is very standard: taking the length of your input and doing an iteration. Then it will copy your first 5 letters of whatever input you entered, whether it's 46 bytes or 1 character or whatever. It will take the first 5 letters.
 
@@ -145,6 +151,10 @@ Then what happens? It does its own math or whatever it's gonna do. We don't real
 
 So what does the program actually do? After you enter your input, it takes your first 5 letters and just prints an output based on this math. So it can output random bullshit, blah, blah, blah, whatever, we don't care. How do we really get to the correct answer? There is no check like, "oh, you are correct" or "you are wrong." No, actually, you just have to get the correct output.
 
+---
+
+## Stride-5 Brute Force
+
 So brute force here is the way. I decided to brute force this because actually the number of combinations is not that much. If you see, each key byte does not affect the whole array. The first one only affects indices 0, 5, 10, 15, 20, 25, 30. The second one only affects 1, 6, 11, and so on, and the third, fourth, and fifth do the same. So actually the number of possibilities is not that big. We decided to write a Python script for this, and apparently it worked:
 
 ```python
@@ -196,6 +206,10 @@ Key: 'qj0oM' -> 'FLAG{GF3yuOKnMzB'
 ```
 
 (grab the rest of the bytes from `0x140012360` if you want the closing `}` too).
+
+---
+
+## Feedback for the Author
 
 For the author (deo): stacking 6 elvn layers looks cool in PE-bear, but once the final layer unpacks everything into `.text` and `.rdata`, a simple WriteFile breakpoint catches the program already unpacked in memory and lets Scylla pull a clean dump and IAT without ever caring about the stub layers. If you want to make that harder, don't leave the whole unpacked binary sitting in memory at once. Unpack or decrypt chunks only when needed, scrub/re-encrypt after use, and mess with the IAT layout so Scylla doesn't get a free reconstruction.
 

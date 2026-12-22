@@ -1,13 +1,18 @@
+<p align="center">
+  <img src="images/header-lsdtrip.svg" alt="Tut's LSDtrip" width="100%" />
+</p>
+
 # CrackMe Write-Up: Tut's LSDtrip
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | [Tut](https://crackmes.one/user/Tut) |
+| Field | Value |
+| :--- | :--- |
+| **Author** | [Tut](https://crackmes.one/user/Tut) |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86) |
-| **Difficulty** | 2.5 |
-| **Quality** | 4.8 |
+| **Difficulty** | `2.5` |
+| **Quality** | `4.8` |
 | **Upload Date** | 2024-11-20 |
+| **Tools** | Ghidra, Python |
 
 ---
 
@@ -17,7 +22,7 @@ Fire up the binary. Enter `123`.
 
 ![Initial run showing the LSD accusation](images/01-initial-run-lsd-accusation.png)
 
-```
+```text
 Wrong! I think you're on LSD?
 ```
 
@@ -154,7 +159,7 @@ Enter one of the generated passwords:
 
 ![Successful run](images/05-success-run.png)
 
-```
+```text
 PASSWORD >>> NX7w
 [+] Good job! You sober!
 ```

@@ -1,13 +1,18 @@
-# CrackMe Writeup
+<p align="center">
+  <img src="images/header-whekkees.svg" alt="whekkees's Login CrackMe" width="100%" />
+</p>
+
+# CrackMe Write-Up: whekkees's Login CrackMe
 
 Reverse engineering analysis and solution for a simple login/password CrackMe.
 
-| | |
-|---|---|
-| **Tool used** | Ghidra |
+| Field | Value |
+| :--- | :--- |
+| **Author** | whekkees |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86-64) |
-| **Difficulty** | 1.6 |
+| **Difficulty** | `1.6` |
+| **Tools** | Ghidra |
 
 ---
 
@@ -15,7 +20,7 @@ Reverse engineering analysis and solution for a simple login/password CrackMe.
 
 I started by running the executable to see its behavior:
 
-```
+```text
 Welcome to my so eazy crack me good luck by whekkees
 Please enter ur login:
 123
@@ -136,9 +141,10 @@ To bypass these checks entirely without entering credentials:
 
 2. Replace `JNZ` (`75 19`) with `NOP` instructions (`90 90`).
 3. Repeat for the login check conditional jump at `140001396` (`0F 85 86 00 00 00` → `NOP` x 6).
+4. There are also other conditions, but the steps remain the same.
 
-4-Their is also other conditions but the steps remain the same
 We end up with a fixed code:
+
 ```c
   sVar7 = local_38;
   memcmp(EnteredPassword,local_70,local_38);
@@ -147,7 +153,7 @@ We end up with a fixed code:
   uVar3 = local_50;
   pvVar2 = local_68;
   PrintChar((basic_ostream<> *)cout_exref,"Nice job bro ");
-  ```
+```
 
 This forces execution directly to `"Nice job bro "` regardless of input.
 

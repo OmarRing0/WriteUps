@@ -1,13 +1,18 @@
+<p align="center">
+  <img src="images/header-vending.svg" alt="DonCris's Existential Vending Machine" width="100%" />
+</p>
+
 # CrackMe Write-Up: DonCris's Existential Vending Machine
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | DonCris |
+| Field | Value |
+| :--- | :--- |
+| **Author** | DonCris |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86-64) |
-| **Difficulty** | 1.7 |
-| **Quality** | 4.7 |
+| **Difficulty** | `1.7` |
+| **Quality** | `4.7` |
 | **Upload Date** | 2026-01-10 |
+| **Tools** | Ghidra, Python |
 
 ---
 

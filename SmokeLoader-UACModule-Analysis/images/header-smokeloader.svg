@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 215" width="1200" height="215" role="img" aria-label="SmokeLoader UACModuleSmokeLoader — Forensic Specimen Header">
+  <defs>
+    <clipPath id="clipSmk">
+      <rect x="1" y="1" width="1198" height="213" rx="12" ry="12" />
+    </clipPath>
+    <radialGradient id="bgSmk" cx="18%" cy="52%" r="72%">
+      <stop offset="0%" stop-color="#1e120b" />
+      <stop offset="48%" stop-color="#0b0d13" />
+      <stop offset="100%" stop-color="#050608" />
+    </radialGradient>
+    <radialGradient id="baySmk" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#1d110c" />
+      <stop offset="100%" stop-color="#050608" />
+    </radialGradient>
+    <pattern id="gridSmk" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#ffb800" stroke-opacity="0.055" stroke-width="1" />
+    </pattern>
+    <pattern id="stripeSmk" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="11" height="22" fill="#ffb800" />
+      <rect x="11" width="11" height="22" fill="#090a0d" />
+    </pattern>
+    <filter id="glowRed" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace; }
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+    .saw { transform-origin: 148px 104px; animation: spinSaw 14s linear infinite; }
+    .laser { animation: pulseLaser 2.2s ease-in-out infinite; }
+    @keyframes spinSaw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulseLaser { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.4; } }
+    @media (prefers-reduced-motion: reduce) { .saw, .laser { animation: none; } }
+  </style>
+
+  <g clip-path="url(#clipSmk)">
+    <rect width="1200" height="215" fill="url(#bgSmk)" />
+    <rect width="1200" height="215" fill="url(#gridSmk)" />
+    <rect x="0" y="0" width="1200" height="7" fill="url(#stripeSmk)" />
+
+    <!-- Left Armored Specimen Bay Viewport (Sector-0 Annihilator Skull) -->
+    <g>
+      <rect x="22" y="22" width="252" height="172" rx="8" fill="url(#baySmk)" stroke="#ef4444" stroke-opacity="0.55" stroke-width="1.4" />
+      <clipPath id="bayClipSmk"><rect x="23" y="23" width="250" height="170" rx="7" /></clipPath>
+      <g clip-path="url(#bayClipSmk)">
+        <!-- Rotating Amber Tungsten Platter Saw -->
+        <g class="saw" stroke="#ffb800" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round">
+          <line x1="148" y1="62" x2="156" y2="38" />
+          <line x1="169" y1="68" x2="188" y2="51" />
+          <line x1="184" y1="83" x2="208" y2="75" />
+          <line x1="190" y1="104" x2="214" y2="112" />
+          <line x1="184" y1="125" x2="201" y2="144" />
+          <line x1="169" y1="140" x2="177" y2="164" />
+          <line x1="148" y1="146" x2="140" y2="170" />
+          <line x1="127" y1="140" x2="108" y2="157" />
+          <line x1="112" y1="125" x2="88" y2="133" />
+          <line x1="106" y1="104" x2="82" y2="96" />
+          <line x1="112" y1="83" x2="95" y2="64" />
+          <line x1="127" y1="68" x2="119" y2="44" />
+        </g>
+
+        <!-- Physical Drive Platter Cylinder Base -->
+        <ellipse cx="148" cy="158" rx="60" ry="10" fill="none" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.6" />
+        <ellipse cx="148" cy="158" rx="22" ry="3.8" fill="none" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1" />
+
+        <!-- Vertical Plasma Cutting Laser -->
+        <line x1="148" y1="32" x2="148" y2="162" stroke="#ff2a55" stroke-width="2.2" filter="url(#glowRed)" class="laser" />
+
+        <!-- Armored Warhead Skull Chassis -->
+        <path d="M 121 61 L 175 61 L 188 83 L 190 115 L 173 132 L 166 148 L 130 148 L 123 132 L 106 115 L 108 83 Z"
+              fill="#09070a" stroke="#ff2a55" stroke-width="2.2" />
+
+        <!-- Visor Eye Sockets + Tracking Crimson Optics -->
+        <polygon points="140,95 117,88 119,108 139,110" fill="#050608" stroke="#ffb800" stroke-width="1.5" />
+        <polygon points="156,95 179,88 177,108 157,110" fill="#050608" stroke="#ffb800" stroke-width="1.5" />
+        <circle cx="129" cy="100" r="3.8" fill="#ff2a55" filter="url(#glowRed)" />
+        <circle cx="167" cy="100" r="3.8" fill="#ff2a55" filter="url(#glowRed)" />
+
+        <!-- Cyan Mandible Grille -->
+        <rect x="133" y="128" width="30" height="14" fill="none" stroke="#00f0ff" stroke-width="1.4" />
+        <line x1="140.5" y1="128" x2="140.5" y2="142" stroke="#00f0ff" stroke-width="1.2" />
+        <line x1="148" y1="128" x2="148" y2="142" stroke="#00f0ff" stroke-width="1.2" />
+        <line x1="155.5" y1="128" x2="155.5" y2="142" stroke="#00f0ff" stroke-width="1.2" />
+
+        <!-- Bay Corner Reticles -->
+        <g fill="none" stroke="#ffb800" stroke-width="1.4" stroke-opacity="0.75">
+          <path d="M 30 39 L 30 30 L 39 30" />
+          <path d="M 257 30 L 266 30 L 266 39" />
+          <path d="M 30 177 L 30 186 L 39 186" />
+          <path d="M 257 186 L 266 186 L 266 177" />
+        </g>
+
+        <!-- Bay Labels -->
+        <rect x="34" y="33" width="136" height="16" rx="3" fill="#050608" fill-opacity="0.82" stroke="#ffb800" stroke-opacity="0.45" />
+        <text x="41" y="44" class="mono" font-size="8.5" font-weight="700" fill="#ffb800" letter-spacing="0.9">SPECIMEN // WIPER</text>
+        <text x="262" y="44" text-anchor="end" class="mono" font-size="8.5" font-weight="700" fill="#ff2a55">THEMIDA 7.95</text>
+        <text x="34" y="183" class="mono" font-size="8.5" fill="#94a3b8">\\.\PHYSICALDRIVE0</text>
+        <text x="262" y="183" text-anchor="end" class="mono" font-size="8.5" font-weight="700" fill="#00f0ff">0x55AA</text>
+      </g>
+    </g>
+
+    <!-- Right Dossier Telemetry & Title -->
+    <g>
+      <rect x="300" y="28" width="132" height="22" rx="4" fill="#3b1109" stroke="#ffb800" stroke-opacity="0.55" />
+      <text x="366" y="42.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#fef3c7" letter-spacing="1.2">CASE 01-UAC-0001</text>
+
+      <rect x="442" y="28" width="142" height="22" rx="4" fill="#ff2a55" fill-opacity="0.2" stroke="#ff2a55" stroke-opacity="0.6" />
+      <text x="513" y="42.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#ff2a55" letter-spacing="1.2">MBR/GPT WIPER</text>
+
+      <text x="600" y="43" class="mono" font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="1.1">
+        PE-SIEVE UNPACK <tspan fill="#334155">//</tspan> <tspan fill="#00f0ff">THEMIDA</tspan>
+      </text>
+
+      <!-- Title -->
+      <text x="299" y="102" class="mono" font-size="36" font-weight="800" fill="#00f0ff" fill-opacity="0.55">SMOKELOADER</text>
+      <text x="302" y="102" class="mono" font-size="36" font-weight="800" fill="#ff2a55" fill-opacity="0.75">SMOKELOADER</text>
+      <text x="300.5" y="102" class="mono" font-size="36" font-weight="800" fill="#ffffff" letter-spacing="0.4">SMOKELOADER <tspan fill="#ffb800" font-size="22">// UAC MODULE</tspan></text>
+
+      <text x="300" y="132" class="sans" font-size="14" fill="#cbd5e1">
+        Themida-packed wiper: PEB explorer.exe spoofing, COM Elevation Moniker, Sector 0 wipe &amp; forced reboot.
+      </text>
+
+      <!-- MITRE & IOC Pills -->
+      <g class="mono" font-size="10.5" font-weight="700" letter-spacing="0.7">
+        <rect x="300" y="156" width="132" height="26" rx="4" fill="#0b0d14" stroke="#ff2a55" stroke-opacity="0.55" />
+        <text x="366" y="173" text-anchor="middle" fill="#ff2a55">MITRE T1561.002</text>
+
+        <rect x="442" y="156" width="132" height="26" rx="4" fill="#0b0d14" stroke="#00f0ff" stroke-opacity="0.55" />
+        <text x="508" y="173" text-anchor="middle" fill="#00f0ff">MITRE T1548.002</text>
+
+        <rect x="584" y="156" width="130" height="26" rx="4" fill="#0b0d14" stroke="#ffb800" stroke-opacity="0.55" />
+        <text x="649" y="173" text-anchor="middle" fill="#ffb800">PEB SKINWALKER</text>
+
+        <rect x="724" y="156" width="136" height="26" rx="4" fill="#0b0d14" stroke="#ff2a55" stroke-opacity="0.45" />
+        <text x="792" y="173" text-anchor="middle" fill="#cbd5e1">16-BIT MBR ASM</text>
+      </g>
+    </g>
+
+    <!-- Right Forensic Rubber Stamp -->
+    <g transform="translate(1086, 66) rotate(-7)">
+      <rect x="-78" y="-25" width="156" height="50" rx="5" fill="#b91c1c" fill-opacity="0.16" stroke="#ff2a55" stroke-width="2.2" />
+      <rect x="-73" y="-20" width="146" height="40" rx="3" fill="none" stroke="#ff2a55" stroke-opacity="0.55" stroke-width="1" />
+      <text x="0" y="-1" text-anchor="middle" class="mono" font-size="14" font-weight="800" fill="#ff2a55" letter-spacing="2.2">NEUTRALIZED</text>
+      <text x="0" y="14" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffb800" letter-spacing="1.7">YARA ACTIVE</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1198" height="213" rx="12" ry="12" fill="none" stroke="#ef4444" stroke-opacity="0.48" stroke-width="1.5" />
+</svg>

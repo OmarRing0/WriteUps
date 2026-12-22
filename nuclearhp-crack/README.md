@@ -1,13 +1,18 @@
+<p align="center">
+  <img src="images/header-nuclearhp.svg" alt="j2cks1337's password.exe (Nuclearhp)" width="100%" />
+</p>
+
 # CrackMe Write-Up: password.exe by j2cks1337
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | [j2cks1337](https://crackmes.one/user/j2cks1337) |
+| Field | Value |
+| :--- | :--- |
+| **Author** | [j2cks1337](https://crackmes.one/user/j2cks1337) |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86-64) |
-| **Difficulty** | 1.9 |
-| **Quality** | 4.2 |
+| **Difficulty** | `1.9` |
+| **Quality** | `4.2` |
 | **Upload Date** | 2025-05-26 |
+| **Tools** | Ghidra, x64dbg, Python |
 
 ---
 
@@ -39,7 +44,7 @@ generate_password((string *)&user_name[abi:cxx11], (int *)&system_password);
 
 Two parameters go in: the username and the system password. That immediately tells you the password **isn't hardcoded** — it's generated on the fly from whatever name you type. So the real target isn't a string comparison, it's the `generate_password` function itself.
 
-![Main loop showing the generate_password call and the LOSER DETECTED branch](images/04-loser-detected-ascii.png)
+![Main loop showing the generate_password call and the LOSER DETECTED branch](images/03-python-keygen-test.png)
 
 *Main loop — the generate_password call, the password comparison, and the LOSER DETECTED branch.*
 
@@ -88,7 +93,7 @@ But that's not the final answer — one more step:
 
 At the very end, the accumulated sum gets multiplied by the username's length. That's the full formula.
 
-![Decompiled body of generate_password](images/03-python-keygen-test.png)
+![Decompiled body of generate_password](images/04-loser-detected-ascii.png)
 
 *Decompiled body of generate_password — the ASCII sum loop and the final multiplication.*
 
@@ -121,7 +126,7 @@ Testing with the name `omar` gives `1724`. Feeding that back into the CrackMe as
 
 *Successful run — new ASCII art, still talking trash but this time it's welcoming you in.*
 
-New face, friendlier tone, but still threatening you that it's "not dead yet." Sure — come back anytime,inshallah I'll be ready. 😉
+New face, friendlier tone, but still threatening you that it's "not dead yet." Sure — come back anytime, inshallah I'll be ready. 😉
 
 ---
 

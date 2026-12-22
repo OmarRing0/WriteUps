@@ -1,14 +1,19 @@
+<p align="center">
+  <img src="images/header-nooff.svg" alt="NoOff's LoginCrackme" width="100%" />
+</p>
+
 # CrackMe Write-Up: NoOff's LoginCrackme
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | [NoOff](https://crackmes.one/user/NoOff) |
+| Field | Value |
+| :--- | :--- |
+| **Author** | [NoOff](https://crackmes.one/user/NoOff) |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86-64) |
-| **Difficulty** | 2.1 |
-| **Quality** | 5.0 |
+| **Difficulty** | `2.1` |
+| **Quality** | `5.0` |
 | **Upload Date** | 2024-06-10 |
 | **Labels** | String / data encryption, XOR |
+| **Tools** | Ghidra |
 
 ---
 
@@ -16,14 +21,14 @@
 
 Running the binary presents a login prompt:
 
-```
+```text
 Welcome to the Secure Server!
 Enter a secret passcode:
 ```
 
 Entering a random string triggers:
 
-```
+```text
 The passcode is INVALID!
 ```
 
@@ -39,7 +44,7 @@ Searching for the string "Enter" in Ghidra reveals multiple references:
 
 Following the references leads to the main validation function. The key strings to note:
 
-```
+```text
 "Welcome to the Secure Server!"
 "Enter a secret passcode:"
 "LOGIN SUCCESSFUL!!!"
@@ -73,7 +78,7 @@ Looking at the stack setup, we see hardcoded array initialization:
 
 The function initializes `local_88[]` with specific byte values:
 
-```
+```c
 local_88[0] = 7;
 local_88[1] = 4;
 local_88[2] = 3;
@@ -141,13 +146,13 @@ Three parameters are passed:
 
 By analyzing the hardcoded values and XOR operations, the expected passphrase is:
 
-```
+```text
 Rob0ts.tXt
 ```
 
 Testing this against the binary:
 
-```
+```text
 Welcome to the Secure Server!
 Enter a secret passcode: Rob0ts.tXt
 LOGIN SUCCESSFUL!!!

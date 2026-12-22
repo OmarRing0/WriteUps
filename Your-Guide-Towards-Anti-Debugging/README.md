@@ -1,6 +1,21 @@
+<p align="center">
+  <img src="images/header-antidebug.svg" alt="Your Guide Towards Anti-Debugging" width="100%" />
+</p>
+
 # Your Guide Towards Anti-Debugging
 
 **How Binaries Know You're Watching (And How to Shut Them Up)**
+
+| Field | Value |
+| :--- | :--- |
+| **Source Labs** | *Practical Malware Analysis* (Chapter 16: `Lab16-01`, `Lab16-02`, `Lab16-03`) |
+| **Platform** | Windows (x86) |
+| **Techniques** | Direct PEB reads (`fs:[0x30]`), TLS callbacks (`FindWindowA`, `OutputDebugStringA`), `GetTickCount` timing traps, static patching |
+| **Tools** | Detect It Easy (DIE), PE-bear, Ghidra, x64dbg |
+
+**Contents:** [Step 0: Recon Routine](#step-0-the-recon-routine-die--pe-bear) · [Lab 1: Direct PEB Checks](#lab-1-direct-peb-checks--self-deletion-lab16-01exe) · [Lab 2: TLS Callbacks](#lab-2-pre-main-execution--silent-sabotage-lab16-02exe) · [Lab 3: Timing Traps](#lab-3-timing-traps--intentional-crashes-lab16-03exe) · [Omar's Quick Rules](#omars-quick-rules-for-anti-debugging)
+
+---
 
 Ever been so excited to reverse a binary until life decides, "No, no—that's gonna wait for a bit"?
 

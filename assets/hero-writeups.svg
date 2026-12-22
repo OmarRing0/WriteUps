@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="OmarRing0 WriteUps — Reverse Engineering &amp; Malware Analysis Archive">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="278" rx="14" ry="14" />
+    </clipPath>
+
+    <radialGradient id="bgGlow" cx="78%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#111a2b" />
+      <stop offset="52%" stop-color="#080b12" />
+      <stop offset="100%" stop-color="#050608" />
+    </radialGradient>
+
+    <radialGradient id="sigilGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#ff2a55" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#050608" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0" />
+      <stop offset="85%" stop-color="#00f0ff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.35" />
+    </linearGradient>
+
+    <pattern id="grid20" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-opacity="0.032" stroke-width="1" />
+    </pattern>
+
+    <pattern id="hazardAmber" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="11" height="22" fill="#ffb800" />
+      <rect x="11" width="11" height="22" fill="#07090e" />
+    </pattern>
+
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowCrimson" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Menlo, Consolas, monospace; }
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+    .spin-cw { transform-origin: 1020px 144px; animation: spinCW 28s linear infinite; }
+    .spin-ccw { transform-origin: 1020px 144px; animation: spinCCW 19s linear infinite; }
+    .spin-slow { transform-origin: 1020px 144px; animation: spinCW 42s linear infinite; }
+    .pulse-dot { animation: pulseDot 2.4s ease-in-out infinite; }
+    .scan-sweep { animation: scanSweep 7s linear infinite; }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes scanSweep {
+      0% { transform: translateY(-20px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(290px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spin-cw, .spin-ccw, .spin-slow, .pulse-dot, .scan-sweep { animation: none; }
+    }
+  </style>
+
+  <!-- Main clipped chassis -->
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="280" fill="url(#bgGlow)" />
+    <rect width="1200" height="280" fill="url(#grid20)" />
+
+    <!-- Subtle vertical HUD divider -->
+    <line x1="850" y1="24" x2="850" y2="256" stroke="#1b2230" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Animated Laser Scanline -->
+    <g class="scan-sweep">
+      <rect x="0" y="0" width="1200" height="16" fill="url(#scanGrad)" />
+      <line x1="0" y1="16" x2="1200" y2="16" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1" />
+    </g>
+
+    <!-- Top & Bottom Hazard Stripes -->
+    <rect x="0" y="0" width="1200" height="7" fill="url(#hazardAmber)" />
+    <rect x="0" y="273" width="1200" height="7" fill="url(#hazardAmber)" opacity="0.85" />
+    <line x1="0" y1="7" x2="1200" y2="7" stroke="#ffb800" stroke-opacity="0.45" stroke-width="1" />
+    <line x1="0" y1="273" x2="1200" y2="273" stroke="#ffb800" stroke-opacity="0.35" stroke-width="1" />
+
+    <!-- Forensic Corner Reticle Brackets -->
+    <g fill="none" stroke="#00f0ff" stroke-width="1.8" stroke-opacity="0.7">
+      <path d="M 18 36 L 18 20 L 34 20" />
+      <path d="M 1166 20 L 1182 20 L 1182 36" />
+      <path d="M 18 244 L 18 260 L 34 260" />
+      <path d="M 1166 260 L 1182 260 L 1182 244" />
+    </g>
+
+    <!-- Top HUD Telemetry Line -->
+    <circle cx="52" cy="40" r="4" fill="#ff2a55" filter="url(#glowCrimson)" class="pulse-dot" />
+    <text x="66" y="44" class="mono" font-size="11.5" font-weight="700" fill="#94a3b8" letter-spacing="1.5">
+      OMARRING0 <tspan fill="#334155">//</tspan> <tspan fill="#00f0ff">RE ARCHIVE</tspan>
+    </text>
+
+    <text x="830" y="44" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#64748b" letter-spacing="1.0">
+      0x00401000 <tspan fill="#334155">::</tspan> <tspan fill="#cbd5e1">17 WRITEUPS</tspan> <tspan fill="#334155">·</tspan> <tspan fill="#ff2a55">02 MALWARE</tspan> <tspan fill="#334155">·</tspan> <tspan fill="#00f0ff">02 GUIDES</tspan> <tspan fill="#334155">·</tspan> <tspan fill="#ffb800">13 CRACKMES</tspan>
+    </text>
+
+    <!-- Kicker Pill -->
+    <rect x="50" y="64" width="496" height="24" rx="5" fill="#0b0e14" stroke="#1b2230" stroke-width="1" />
+    <circle cx="64" cy="76" r="3" fill="#00f0ff" class="pulse-dot" />
+    <text x="76" y="80" class="mono" font-size="10.5" font-weight="700" fill="#00f0ff" letter-spacing="1.2">
+      WINDOWS PE TRIAGE  ·  PACKER UNPACKING  ·  YARA &amp; x86-64 RE
+    </text>
+
+    <!-- Chromatic Glitch Hero Title -->
+    <text x="48" y="144" class="mono" font-size="48" font-weight="800" fill="#00f0ff" fill-opacity="0.82" letter-spacing="-0.5">OmarRing0 // WRITEUPS</text>
+    <text x="53" y="144" class="mono" font-size="48" font-weight="800" fill="#ff2a55" fill-opacity="0.82" letter-spacing="-0.5">OmarRing0 // WRITEUPS</text>
+    <text x="50.5" y="144" class="mono" font-size="48" font-weight="800" fill="#ffffff" letter-spacing="-0.5">OmarRing0 <tspan fill="#00f0ff">//</tspan> WRITEUPS</text>
+
+    <!-- Subtitle -->
+    <text x="52" y="178" class="sans" font-size="15.5" font-weight="400" fill="#cbd5e1">
+      Malware teardowns, custom packer dumps, anti-debug playbooks, and crackme solves.
+    </text>
+
+    <!-- Tool Chips -->
+    <g class="mono" font-size="11" font-weight="700" letter-spacing="0.9">
+      <rect x="52" y="204" width="90" height="28" rx="5" fill="#0b0e14" stroke="#ff2a55" stroke-opacity="0.55" />
+      <text x="97" y="222" text-anchor="middle" fill="#ff2a55">GHIDRA</text>
+
+      <rect x="154" y="204" width="90" height="28" rx="5" fill="#0b0e14" stroke="#00f0ff" stroke-opacity="0.55" />
+      <text x="199" y="222" text-anchor="middle" fill="#00f0ff">x64DBG</text>
+
+      <rect x="256" y="204" width="106" height="28" rx="5" fill="#0b0e14" stroke="#ffb800" stroke-opacity="0.55" />
+      <text x="309" y="222" text-anchor="middle" fill="#ffb800">PE-SIEVE</text>
+
+      <rect x="374" y="204" width="124" height="28" rx="5" fill="#0b0e14" stroke="#00f0ff" stroke-opacity="0.45" />
+      <text x="436" y="222" text-anchor="middle" fill="#cbd5e1">SCYLLAHIDE</text>
+
+      <rect x="510" y="204" width="80" height="28" rx="5" fill="#0b0e14" stroke="#ff2a55" stroke-opacity="0.55" />
+      <text x="550" y="222" text-anchor="middle" fill="#ff2a55">YARA</text>
+
+      <rect x="602" y="204" width="112" height="28" rx="5" fill="#0b0e14" stroke="#ffb800" stroke-opacity="0.55" />
+      <text x="658" y="222" text-anchor="middle" fill="#ffb800">SYSTORCH</text>
+    </g>
+
+    <!-- RIGHT SIDE: RING-0 OPERATOR SIGIL SPECIMEN BAY -->
+    <g>
+      <circle cx="1020" cy="144" r="118" fill="url(#sigilGlow)" />
+
+      <!-- Bay corner telemetry -->
+      <text x="874" y="46" class="mono" font-size="9.5" font-weight="700" fill="#475569" letter-spacing="1">PE+0x00 // 5A4D</text>
+      <text x="1166" y="46" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#00f0ff" fill-opacity="0.8" letter-spacing="1">RING-0 SIGIL</text>
+      <text x="874" y="246" class="mono" font-size="9.5" font-weight="600" fill="#475569" letter-spacing="1">FS:[0x30] · GS:[0x60]</text>
+      <text x="1166" y="246" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#ffb800" fill-opacity="0.85" letter-spacing="1">STATUS: ACTIVE</text>
+
+      <!-- Static Crosshair Axes -->
+      <g stroke="#1e293b" stroke-width="1">
+        <line x1="910" y1="144" x2="1130" y2="144" />
+        <line x1="1020" y1="42" x2="1020" y2="246" />
+      </g>
+
+      <!-- Outer Faint Graduation Ring -->
+      <circle cx="1020" cy="144" r="96" fill="none" stroke="#1b2230" stroke-width="1" />
+      <g class="spin-slow" stroke="#00f0ff" stroke-opacity="0.32" stroke-width="1.2">
+        <line x1="1020" y1="48" x2="1020" y2="55" />
+        <line x1="1020" y1="233" x2="1020" y2="240" />
+        <line x1="924" y1="144" x2="931" y2="144" />
+        <line x1="1109" y1="144" x2="1116" y2="144" />
+        <line x1="952" y1="76" x2="957" y2="81" />
+        <line x1="1083" y1="207" x2="1088" y2="212" />
+        <line x1="1088" y1="76" x2="1083" y2="81" />
+        <line x1="957" y1="207" x2="952" y2="212" />
+      </g>
+
+      <!-- Rotating Dashed Cyan Outer Ring -->
+      <g class="spin-cw">
+        <circle cx="1020" cy="144" r="82" fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="16 9" stroke-opacity="0.8" filter="url(#glowCyan)" />
+        <circle cx="1020" cy="62" r="3.5" fill="#00f0ff" />
+        <circle cx="1020" cy="226" r="3.5" fill="#00f0ff" />
+        <circle cx="938" cy="144" r="3.5" fill="#ffb800" />
+        <circle cx="1102" cy="144" r="3.5" fill="#ffb800" />
+      </g>
+
+      <!-- Counter-Rotating Crimson Hexagon -->
+      <g class="spin-ccw">
+        <polygon points="1084,144 1052,199.4 988,199.4 956,144 988,88.6 1052,88.6"
+                 fill="none" stroke="#ff2a55" stroke-width="2.2" stroke-opacity="0.88" filter="url(#glowCrimson)" />
+        <circle cx="1084" cy="144" r="3" fill="#ff2a55" />
+        <circle cx="1052" cy="199.4" r="3" fill="#ff2a55" />
+        <circle cx="988" cy="199.4" r="3" fill="#ff2a55" />
+        <circle cx="956" cy="144" r="3" fill="#ff2a55" />
+        <circle cx="988" cy="88.6" r="3" fill="#ff2a55" />
+        <circle cx="1052" cy="88.6" r="3" fill="#ff2a55" />
+      </g>
+
+      <!-- Inner Amber Precision Ring -->
+      <circle cx="1020" cy="144" r="46" fill="none" stroke="#ffb800" stroke-width="1.3" stroke-dasharray="5 5" stroke-opacity="0.75" />
+
+      <!-- Core Disk -->
+      <circle cx="1020" cy="144" r="34" fill="#050608" stroke="#00f0ff" stroke-width="2" />
+      <circle cx="1020" cy="144" r="28" fill="none" stroke="#1b2230" stroke-width="1" />
+      <text x="1020" y="147" text-anchor="middle" class="mono" font-size="19" font-weight="800" fill="#ffffff" letter-spacing="0.5">0x0</text>
+      <text x="1020" y="161" text-anchor="middle" class="mono" font-size="7.5" font-weight="700" fill="#00f0ff" letter-spacing="1.4">RING-0</text>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="1" y="1" width="1198" height="278" rx="14" ry="14" fill="none" stroke="#1b2230" stroke-width="1.5" />
+</svg>
