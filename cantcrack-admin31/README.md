@@ -1,14 +1,15 @@
 # CrackMe Write-Up: admin31's cantcrack
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | [admin31](https://crackmes.one/user/admin31) |
+| Field | Value |
+| :--- | :--- |
+| **Author** | [admin31](https://crackmes.one/user/admin31) |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86-64) |
-| **Difficulty** | 2.2 |
-| **Quality** | 4.5 |
+| **Difficulty** | `2.2` |
+| **Quality** | `4.5` |
 | **Upload Date** | 2026-06-16 |
 | **Labels** | String / data encryption, XOR |
+| **Tools** | Ghidra |
 
 ---
 
@@ -105,13 +106,13 @@ LAB_14000174b:
 
 Interesting — the total length is fixed at exactly 14 characters (`UserPassword[2] == 0xe`), and there's a check for a `-` at position 5 and another `-` at position 10. Classic serial-key pattern:
 
-```
+```text
 XXXXX-XXXX-???
 ```
 
 Doing the math (5 + 1 + 4 + 1 = 11, leaves 3 remaining out of 14) confirms the final segment is 3 characters:
 
-```
+```text
 XXXXX-XXXX-XXX
 ```
 
@@ -182,7 +183,7 @@ SystemPassword[0xb] = 0x50;
 
 Running each byte through its corresponding XOR key (and mapping the results back to ASCII) gives:
 
-```
+```text
 nnoae-2026-hps
 ```
 

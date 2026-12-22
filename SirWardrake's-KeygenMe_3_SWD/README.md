@@ -1,14 +1,15 @@
 # CrackMe Write-Up: SirWardrake's KeygenMe_3_SWD
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | [SirWardrake](https://crackmes.one/user/SirWardrake) |
+| Field | Value |
+| :--- | :--- |
+| **Author** | [SirWardrake](https://crackmes.one/user/SirWardrake) |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86-64) |
-| **Difficulty** | 3.3 |
-| **Quality** | 4.7 |
+| **Difficulty** | `3.3` |
+| **Quality** | `4.7` |
 | **Upload Date** | 2026-05-06 |
 | **Labels** | KeyGen, Reversing, Math |
+| **Tools** | Ghidra, Python |
 
 ---
 
@@ -148,7 +149,7 @@ zy = (y1 ^ 0x5a5a) % 0xb640;
 These are used to validate the secret code:
 
 **Validation equations:**
-```
+```text
 zx1 = zy
 (zx2 ^ zy) = ((y3 + y2 * 0x539) % 0x39aa400 ^ zy)
 zx3 + zx1 = (y1 + y3 + y2) % 0xb640 + zy
@@ -208,7 +209,7 @@ print("Secret Code:", secret_code)
 ```
 
 **Test:**
-```
+```text
 Username: omar
 Secret Code: 0HIM-010OV-DKB
 ```
@@ -334,7 +335,7 @@ print("PIN:", pin)
 
 ![Wrong PIN test](images/08-test-wrong-pin.png)
 
-```
+```text
 Username: omar
 Secret Code: 0HIM-010OV-DKB
 Verification PIN: 123
@@ -349,7 +350,7 @@ Now with the correct PIN:
 
 ![Correct credentials](images/11-test-correct-code.png)
 
-```
+```text
 Username: omar
 Secret Code: 0HIM-010OV-DKB
 Verification PIN: 1962726107
@@ -357,7 +358,7 @@ Verification PIN: 1962726107
 
 ![Final success](images/12-final-success.png)
 
-```
+```text
 Secret code -> PASS
 Verification PIN -> PASS
 
@@ -373,7 +374,7 @@ Press any key to continue . . .
 If you want to bypass without figuring out the math, here's how to patch:
 
 **For the secret code check:**
-```
+```asm
 Original: CMP dword ptr [RSP + local_e8], zy
           JZ LAB_140002454
           
@@ -382,7 +383,7 @@ Patch:    NOP (replace with 0x90)
 ```
 
 **For the PIN check:**
-```
+```asm
 Original: TEST Name, Name
           JNZ LAB_140002a6b
           

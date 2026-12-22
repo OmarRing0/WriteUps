@@ -1,14 +1,15 @@
 # CrackMe Write-Up: JapaCZECH's Medium Crackme
 
-| | |
-|---|---|
-| **Author (of CrackMe)** | [JapaCZECH](https://crackmes.one/user/JapaCZECH) |
+| Field | Value |
+| :--- | :--- |
+| **Author** | [JapaCZECH](https://crackmes.one/user/JapaCZECH) |
 | **Language** | C/C++ |
 | **Platform** | Windows (x86) |
-| **Difficulty** | 2.8 |
-| **Quality** | 4.7 |
+| **Difficulty** | `2.8` |
+| **Quality** | `4.7` |
 | **Upload Date** | 2024-07-26 |
 | **Labels** | Anti-debugging, IsDebuggerPresent, String / data encryption, XOR |
+| **Tools** | Ghidra |
 
 ---
 
@@ -18,7 +19,7 @@ Run the binary and you get this:
 
 ![Debugger detected message on first run](images/01-debugger-detected.png)
 
-```
+```text
 Debugger detected!
 ```
 
@@ -108,7 +109,7 @@ The program XORs our input with `0xaa` then compares it against the hardcoded va
 
 Since XOR is reversible (XOR something twice = original), we XOR the hardcoded bytes with `0xaa`:
 
-```
+```text
 0xc3 ^ 0xaa = 0x69 = 'i'
 0xca ^ 0xaa = 0x60 = '`'
 0xc3 ^ 0xaa = 0x69 = 'i'
@@ -116,7 +117,7 @@ Since XOR is reversible (XOR something twice = original), we XOR the hardcoded b
 0xc7 ^ 0xaa = 0x6d = 'm'
 ```
 
-**Username: i\`imm**
+**Username: ``i`imm``**
 
 ---
 
@@ -144,7 +145,7 @@ local_5c = 0xc1c6;       // 2 bytes in little endian: 0xc6, 0xc1
 
 XORing each byte with `0xaa`:
 
-```
+```text
 0xd9 ^ 0xaa = 0x73 = 's'
 0xc2 ^ 0xaa = 0x68 = 'h'
 0xc1 ^ 0xaa = 0x6b = 'k'
@@ -153,7 +154,7 @@ XORing each byte with `0xaa`:
 0xc1 ^ 0xaa = 0x6b = 'k'
 ```
 
-**Password: shkolk**
+**Password: `shkolk`**
 
 ---
 
@@ -194,16 +195,16 @@ Standard C++ string cleanup — the function properly deallocates strings after 
 
 ## Credentials
 
-```
+```text
 Username: i`imm
 Password: shkolk
 ```
 
 Couldn't test dynamically due to the anti-debug layers, but the static analysis of the XOR operations is clean and the math checks out.
 
+Actually an update, I have patched the main code and succesfully removed debuggers so I can test it:
 
-Actually an update, I have patched the main code and succesfully removed debuggers so I can test it
-```
+```c
   local_18 = &_Argc;
   ___main();
   local_24 = ___stack_chk_guard;
@@ -245,9 +246,9 @@ Actually an update, I have patched the main code and succesfully removed debugge
 }
 ```
 
+And upon testing it we got:
 
-And upon testing it we got
-```
+```text
 D:\Reverse inknearing\Solved>NoDebuggerSmain.exe
 Enter username: i`imm
 Enter password: shkolk

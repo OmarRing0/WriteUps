@@ -1,16 +1,15 @@
 # niko122's impossible console crack me
 
-🔗 **Link:** [crackmes.one](https://crackmes.one/crackme/69a1280d0b6d36e727710a97)
-| | |
-|---|---|
+| Field | Value |
+| :--- | :--- |
 | **Author** | niko122 |
+| **Link** | [crackmes.one](https://crackmes.one/crackme/69a1280d0b6d36e727710a97) |
 | **Language** | C/C++ |
-| **Platform** | Windows |
-| **Arch** | x86-64 |
-| **Difficulty** | 3.7 |
-| **Quality** | 5.0 |
+| **Platform** | Windows (x86-64) |
+| **Difficulty** | `3.7` |
+| **Quality** | `5.0` |
 | **Size** | 67.72 KB |
-| **Uploaded** | 2026-02-27 05:13 |
+| **Upload Date** | 2026-02-27 |
 | **Tools** | x64dbg |
 
 ---

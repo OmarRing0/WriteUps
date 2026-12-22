@@ -1,4 +1,20 @@
+<p align="center">
+  <img src="images/header-medusa.svg" alt="MedusaLocker Ransomware Analysis" width="100%" />
+</p>
+
 # MedusaLocker Ransomware Analysis
+
+| Field | Value |
+| :--- | :--- |
+| **Family** | `MedusaLocker` (Ransomware) |
+| **File Type / Packing** | Win32 PE · Native C++ (Unpacked) |
+| **Mutex GUID** | `{8761ABBD-7F85-42EE-B272-A76179687C63}` |
+| **Registry Marker** | `HKCU\SOFTWARE\MDSLK` (`Self`) |
+| **Encryption** | Hybrid `RSA + AES` (local volumes &amp; SMB shares) |
+| **MITRE ATT&amp;CK** | `T1486`, `T1490`, `T1548.002`, `T1489` |
+| **Tools** | Ghidra |
+
+---
 
 Imagine having a peaceful evening—going out to grab groceries, or maybe saving the planet if you're me. You come back home, try to unlock your front door, and none of your keys work. Then you spot a note taped to the door: *"Contact me, I changed your locks."*
 
@@ -97,9 +113,9 @@ With processes out of the way, the malware executes a three-pass loop to wipe Vo
 
 The recovery-killing commands visible in the binary are:
 
-* `vssadmin.exe Delete Shadows /All /Quiet` *(verify exact trailing flags in Ghidra Bytes view)*
-* `bcdedit.exe /set {default} recoveryenabled no` *(label truncated in Ghidra — verify full string)*
-* `bcdedit.exe /set {default} bootstatuspolicy ignoreallfailures` *(label truncated in Ghidra — verify full string)*
+* `vssadmin.exe Delete Shadows /All /Quiet`
+* `bcdedit.exe /set {default} recoveryenabled no` *(label truncated in Ghidra decompiler view)*
+* `bcdedit.exe /set {default} bootstatuspolicy ignoreallfailures` *(label truncated in Ghidra decompiler view)*
 * `wbadmin DELETE SYSTEMSTATEBACKUP` *(two variants)*
 * `wmic.exe SHADOWCOPY /nointeractive`
 
@@ -135,13 +151,12 @@ In parallel with local drives, the malware sweeps the local subnet and enumerate
 
 | Indicator | Type | Notes |
 | :--- | :--- | :--- |
-| `<INSERT_FULL_SHA256_HERE>` | SHA-256 | Sample hash (MalwareBazaar) |
 | `http://gvlay6u4g53rxdi5.onion/` | Onion URL | Hardcoded string at `0x00496e20` |
 | `unlockmeplease@protonmail.com` | Email | Operator contact from ransom note |
 | `unlockmeplease@airmail.cc` | Email | Operator contact from ransom note |
-| `{8761ABBD-7F85-42EE-B272-A761796...}` | Mutex GUID | Single-instance check *(truncated in Ghidra — replace with full GUID)* |
+| `{8761ABBD-7F85-42EE-B272-A76179687C63}` | Mutex GUID | Single-instance check (matches Cisco Talos MedusaLocker reporting) |
 | `HKCU\SOFTWARE\MDSLK` (value: `Self`) | Registry | MedusaLocker marker key |
-| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System` (`EnableLUA`, `ConsentPromptBehaviorAdmin`) | Registry | UAC suppression values *(verify full path in Ghidra)* |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System` (`EnableLUA`, `ConsentPromptBehaviorAdmin`) | Registry | UAC suppression values (`RemovePOPup`) |
 
 ---
 
@@ -149,7 +164,7 @@ In parallel with local drives, the malware sweeps the local subnet and enumerate
 
 * **Monitor Recovery Sabotage:** Alert on rapid sequences of `vssadmin.exe`, `bcdedit.exe`, `wbadmin.exe`, and `wmic.exe shadowcopy` spawned from non-administrative or unexpected parent processes.
 * **Watch Elevation & UAC Tampering:** Flag unexpected usage of the `Elevation:Administrator!new:` COM moniker alongside modifications to `EnableLUA`, `ConsentPromptBehaviorAdmin`, or `EnableLinkedConnections`.
-* **Hunt the Mutex & Marker Key:** Check endpoints for the `{8761ABBD-7F85-42EE-B272-A761796...}` mutex and `HKCU\SOFTWARE\MDSLK`.
+* **Hunt the Mutex & Marker Key:** Check endpoints for the `{8761ABBD-7F85-42EE-B272-A76179687C63}` mutex and `HKCU\SOFTWARE\MDSLK`.
 
 ---
 

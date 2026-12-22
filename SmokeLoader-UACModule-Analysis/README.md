@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-smokeloader.svg" alt="SmokeLoader (UACModuleSmokeLoader) Analysis" width="100%" />
+</p>
+
 # SmokeLoader (UACModuleSmokeLoader) analysis
 
 | Field | Value |
@@ -14,7 +18,7 @@
 | **SSDEEP** | `49152:8WmG46LjdWQ3ZDBrZofMzuxx+qHNTK+GOU:8KnzJDBVoauX+B+GO` |
 | **TLSH** | `T1B8A533B888F29E3CDC3A067BF51E22DBC197FAB40EE8674F65B321753A85B655D80401` |
 | **Protector / Packer** | Themida / WinLicense (unpacked via PE-sieve) |
-| **Tools** | Detect It Easy (DIE), x64dbg, ScyllaHide, PE-sieve, Ghidra |
+| **Tools** | SysTorch, Detect It Easy (DIE), x64dbg, ScyllaHide, PE-sieve, Ghidra |
 
 ---
 
@@ -32,13 +36,11 @@ So today I decided to dig through MalwareBazaar, and I found a sample labeled **
 
 First of all, I went downloading it. Windows Defender, for some reason, didn't really detect it statically. So that might mean it is not very heavily obfuscated so that Windows flags it right away. Also, it might mean that the internal logic does not scream malicious. Or maybe it uses some tactic. So I've been analyzing it.
 
-But before starting let me  hit you with an ad, like the proton vpn ad but this time it is for systorch my tool, the only difference is my tool actually works 
+But before starting let me hit you with an ad, like the proton vpn ad but this time it is for [SysTorch](https://github.com/OmarRing0/SysTorch) my tool, the only difference is my tool actually works.
 Anyways here is systorch finds on this malware before unpacking it detected it is using themdia and suggested using it's own tool to decrypt it
 also it suggested starting dynamically which is a good advice here anyways lets get going
 
-
 ![SysTorch findings](images/Screenshot2026-12-15190551.png)
-
 
 ---
 
