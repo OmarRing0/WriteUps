@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 66" width="1200" height="66" role="img" aria-label="OmarRing0 Telemetry Footer">
+  <defs>
+    <clipPath id="clipFoot">
+      <rect x="1" y="1" width="1198" height="64" rx="8" ry="8" />
+    </clipPath>
+    <pattern id="hazardFoot" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="10" height="20" fill="#ffb800" />
+      <rect x="10" width="10" height="20" fill="#050608" />
+    </pattern>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace; }
+    .blink { animation: blink 2.2s ease-in-out infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+  </style>
+  <g clip-path="url(#clipFoot)">
+    <rect width="1200" height="66" fill="#06080d" />
+    <rect x="0" y="61" width="1200" height="5" fill="url(#hazardFoot)" opacity="0.85" />
+    <circle cx="28" cy="31" r="4" fill="#00f0ff" class="blink" />
+    <text x="44" y="35" class="mono" font-size="11.5" font-weight="700" fill="#cbd5e1" letter-spacing="1.2">
+      0x00401000 <tspan fill="#334155">::</tspan> <tspan fill="#ffffff">OmarRing0</tspan> <tspan fill="#00f0ff">//</tspan> <tspan fill="#94a3b8">OMAR SALAH</tspan>
+    </text>
+    <text x="1172" y="35" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#64748b" letter-spacing="1.1">
+      OMARRING0.GITHUB.IO <tspan fill="#334155">·</tspan> SYSTORCH <tspan fill="#334155">·</tspan> <tspan fill="#ffb800">MORE WRITE-UPS INBOUND</tspan>
+    </text>
+  </g>
+  <rect x="1" y="1" width="1198" height="64" rx="8" ry="8" fill="none" stroke="#1b2230" stroke-width="1.3" />
+</svg>
