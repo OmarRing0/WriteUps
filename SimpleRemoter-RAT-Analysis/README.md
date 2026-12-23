@@ -42,6 +42,8 @@ First stop: my precious [**SysTorch**](https://github.com/OmarRing0/SysTorch), a
 
 So always listen to the torch. Let it lead the way like, eh... a light. *(Very lame joke, Omar. You're right, back to reversing.)*
 
+![SysTorch Executive Summary flagging the sample as CRITICAL NIGHTMARE 9.8/10.0](images/01-systorch-triage.png)
+
 Next, I ran **Detect It Easy (DIE)**, which proudly flagged the binary as **`packed(90%)`** with an overall entropy of **`7.20964`**.
 
 Before you yell *"Omar, are you seriously arguing with DIE?"*, no, I'm questioning the *method*. DIE leans heavily on **Shannon entropy** to detect packing (encrypted data looks random; repeated bytes sit near zero). Look at the actual DIE diagram:
