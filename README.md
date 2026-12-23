@@ -26,6 +26,7 @@ Reverse engineering notes, malware teardowns, custom packer dumps, and crackme s
 
 | Write-Up | Family / Type | Protection | Key Findings | Tools | Detection |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [**SimpleRemoter v1.3.9 (Gh0st RAT)**](./SimpleRemoter-RAT-Analysis/) | Trojan / RAT (`SimpleRemoter`) | Unpacked x64 C++ (FFmpeg/Opus/x264 bloat) | `IOCPKCPClient` (IOCP+KCP), `Software\NetAssist` registry config, scheduled `.bin` plugin loader, `MemoryDllRunner` (`RunSimpleTcp`), `0x66` host beacon | SysTorch, DIE, PE-bear, Ghidra | YARA + IOCs |
 | [**MedusaLocker Ransomware Analysis**](./Medusa-Ransomware-Analysis/) | Ransomware (`MedusaLocker`) | Unpacked Native C++ | Single-instance GUID mutex, COM Elevation Moniker (`Elevation:Administrator!new:`), `EnableLUA = 0`, 22+ services &amp; 28 processes killed, backup wipe, RSA+AES local &amp; SMB encryption | Ghidra | YARA + IOCs |
 | [**SmokeLoader (UACModuleSmokeLoader)**](./SmokeLoader-UACModule-Analysis/) | MBR/GPT Wiper (`random.exe`) | Themida / WinLicense | PE-sieve memory unpack, hashed `API_resolve`, `explorer.exe` PEB spoofing, COM Elevation Moniker, raw `\\.\PHYSICALDRIVE0` Sector 0 overwrite &amp; forced reboot | SysTorch, DIE, x64dbg, ScyllaHide, PE-sieve, Ghidra | YARA + IOCs |
 
